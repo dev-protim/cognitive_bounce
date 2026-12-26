@@ -23,7 +23,7 @@ var telemetry := {
 func _ready():
 	contact_monitor = true
 	max_contacts_reported = 5
-	
+
 	await get_tree().process_frame
 
 	var level = get_parent()
@@ -49,12 +49,12 @@ func _on_ball_body_entered(body: Node) -> void:
 	print(body, "body")
 	if body == paddle:
 		print("hit")
-		
+
 		var score_before = score
-		
+
 		score += 5
 		update_score_label()
-		
+
 		telemetry["ball_score_events"].append({
 			"type": "Paddle Hit",
 			"score_before": score_before,
@@ -65,26 +65,20 @@ func _on_ball_body_entered(body: Node) -> void:
 			"timestamp": Time.get_time_dict_from_system()
 		})
 		telemetry["ball_touch_count"] += 1
-		
+
 	# Update telemetry
-	#telemetry["ball_touch_count"] += 1
-	#telemetry["timestamps"].append({
-		#"event": "ball_touch",
-		#"time": Time.get_time_dict_from_system()
-	#})
-		
+
 func reset_ball_immediately():
 	show_miss_message()
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	sleeping = true
-	
+
 	await get_tree().create_timer(0.15).timeout
 
 	# Teleport
 	global_position = Vector3(0, arena_top_y, 0)
 
-	#await get_tree().process_frame
 	sleeping = false
 
 	var dir_x = randf_range(-0.8, 0.8)
@@ -113,12 +107,12 @@ func _on_miss_detector_body_entered(body: Node) -> void:
 	if body == self:
 		var score_before = score
 		var score_change = 0
-		
+
 		var miss_info = classify_miss_distance(
 			global_position.x,
 			paddle.global_position.x
 		)
-		
+
 		telemetry["ball_score_events"].append({
 			"type": "Paddle Miss",
 			"score_before": score_before,
@@ -128,13 +122,8 @@ func _on_miss_detector_body_entered(body: Node) -> void:
 			"miss_category": miss_info.category,
 			"timestamp": Time.get_time_dict_from_system()
 		})
-		
+
 		telemetry["ball_miss_count"] += 1
-		#telemetry["ball_drop_frequency"].append(Time.get_time_dict_from_system())
-		#telemetry["timestamps"].append({
-			#"event": "ball_missed",
-			#"time": Time.get_time_dict_from_system()
-		#})
 		reset_ball_immediately()
 
 func respawn_ball():

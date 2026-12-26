@@ -19,7 +19,7 @@ func show_panel(level_number: int):
 	visible = true
 	label.text = "Level %d Complete" % level_number
 	level_counter = level_number
-	
+
 	if level_counter > 2:
 		next_level_button.visible = false
 		start_over_button.visible = true
@@ -37,12 +37,10 @@ func _on_play_again_button_pressed() -> void:
 func _on_next_level_button_pressed() -> void:
 	if next_level_button.visible:
 		get_tree().paused = false
-		#print("hi pranto in next level")
 		var next_level = level_counter + 1
 		var scene_path = "res://Scenes/Levels/Level_%02d.tscn" % next_level
 		print("Loading:", scene_path)
 		get_tree().change_scene_to_file(scene_path)
-
 
 
 func _on_start_over_button_pressed() -> void:

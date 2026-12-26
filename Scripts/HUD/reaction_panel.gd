@@ -22,7 +22,7 @@ func start(correct_name: String, choices: Array[Dictionary]) -> void:
 
 	instruction_label.text = "Please select %s:" % correct_button.replace("Button", "")
 	countdown_label.text = str(countdown)
-	
+
 	panel_shown_time_dict = Time.get_datetime_dict_from_system()
 
 	_build_buttons(choices)
@@ -96,7 +96,7 @@ func _on_red_button_pressed() -> void:
 
 func _on_blue_button_pressed() -> void:
 	_handle_button("BlueButton")
-	
+
 func _handle_button(button_id: String) -> void:
 	print(correct_button, " " ,button_id, ", button clicked")
 	if not active:
@@ -104,9 +104,3 @@ func _handle_button(button_id: String) -> void:
 	active = false
 	var rt = (Time.get_ticks_msec() - start_time) / 1000.0
 	_finish(button_id == correct_button, rt, button_id)
-#func _handle_button(button_name: String):
-	#if not active:
-		#return
-	#active = false
-	#var rt = (Time.get_ticks_msec() - start_time) / 1000.0
-	#_finish(button_name == correct_button, rt)
