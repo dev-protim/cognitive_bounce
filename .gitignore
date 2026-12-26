@@ -20,3 +20,9 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# Local upload address and token
+upload_config.cfg
+
+# macOS
+.DS_Store
