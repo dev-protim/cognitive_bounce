@@ -31,6 +31,8 @@ Built by **Pranto Protim Roy** and **Jonayed Hossen Antor** for the course *Inte
 
 In a small test, we compared playing while sitting, walking and talking. Reaction times were about 2.5 s sitting and 3.6–3.8 s walking, and reached 8.5 s while talking. They also rose with the number of choices, as the law predicts. The test was too small to draw general conclusions.
 
+The details are in our [project report (PDF)](docs/ProjectReport.pdf).
+
 ## Run it
 
 1. Install [Godot 4.4](https://godotengine.org/download/archive/) or later.
