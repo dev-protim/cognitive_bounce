@@ -26,3 +26,6 @@ upload_config.cfg
 
 # macOS
 .DS_Store
+
+# Original report with student numbers
+/ProjectDocumentation.pdf
